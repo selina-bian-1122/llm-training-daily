@@ -14,5 +14,13 @@
     "title": "LLM 训练全流程：Pre-training → Mid-training → Post-training",
     "stage": "全景与基础",
     "summary": "预训练用海量通用数据打底，中训练用少而精的专项数据补强数学、代码等能力，后训练用 SFT 和 RL 把模型教成好用的助手。"
+  },
+  {
+    "file": "day-003.md",
+    "day": 3,
+    "date": "2026-11-29",
+    "title": "Token、Tokenizer 与上下文窗口",
+    "stage": "全景与基础",
+    "summary": "模型不读字也不读词，而是读 tokenizer 切出来的 token；数据规模、训练成本和上下文窗口都按 token 计算。"
   }
 ]
