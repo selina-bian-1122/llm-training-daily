@@ -8,7 +8,7 @@ One topic per day, in order. `- [x]` = covered (see `lessons/`). Edit freely: re
 - [x] LLM 训练全流程：Pre-training → Mid-training → Post-training
 - [x] Token、Tokenizer 与上下文窗口
 - [x] 预训练数据：规模、配比与清洗
-- [ ] Scaling Laws：数据、参数、算力的关系
+- [x] Scaling Laws：数据、参数、算力的关系
 
 ## SFT 与数据
 
