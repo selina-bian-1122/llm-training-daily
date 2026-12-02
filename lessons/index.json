@@ -38,5 +38,13 @@
     "title": "Scaling Laws：数据、参数、算力的关系",
     "stage": "全景与基础",
     "summary": "模型的 loss 会随参数量、数据量和算力按幂律平滑下降；Chinchilla 进一步发现，算力固定时，参数和训练 token 应该等比例一起放大，数据和模型大小同样重要。"
+  },
+  {
+    "file": "day-006.md",
+    "day": 6,
+    "date": "2026-12-02",
+    "title": "SFT 数据长什么样：Prompt–Response、多轮对话、Chat Template",
+    "stage": "SFT 与数据",
+    "summary": "SFT 数据就是一条条「问题＋理想回答」的示范，多轮对话用 system / user / assistant 角色串起来，训练前要按模型专属的 chat template 转成带特殊标记的文本，而且通常只对回答部分计算 loss。"
   }
 ]

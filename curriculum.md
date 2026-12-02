@@ -12,7 +12,7 @@ One topic per day, in order. `- [x]` = covered (see `lessons/`). Edit freely: re
 
 ## SFT 与数据
 
-- [ ] SFT 数据长什么样：Prompt–Response、多轮对话、Chat Template
+- [x] SFT 数据长什么样：Prompt–Response、多轮对话、Chat Template
 - [ ] 指令微调（Instruction Tuning）与数据多样性
 - [ ] LoRA / PEFT：参数高效微调
 - [ ] 合成数据（Synthetic Data）与蒸馏（Distillation）
