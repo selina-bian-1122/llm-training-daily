@@ -46,5 +46,13 @@
     "title": "SFT 数据长什么样：Prompt–Response、多轮对话、Chat Template",
     "stage": "SFT 与数据",
     "summary": "SFT 数据就是一条条「问题＋理想回答」的示范，多轮对话用 system / user / assistant 角色串起来，训练前要按模型专属的 chat template 转成带特殊标记的文本，而且通常只对回答部分计算 loss。"
+  },
+  {
+    "file": "day-007.md",
+    "day": 7,
+    "date": "2026-12-05",
+    "title": "指令微调（Instruction Tuning）与数据多样性",
+    "stage": "SFT 与数据",
+    "summary": "指令微调是把大量不同任务都改写成「用自然语言下指令」的格式来做 SFT，让模型学会听懂没见过的指令；决定效果的往往不是数据条数，而是任务种类、配比平衡和质量。"
   }
 ]
