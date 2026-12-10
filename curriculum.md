@@ -21,7 +21,7 @@ One topic per day, in order. `- [x]` = covered (see `lessons/`). Edit freely: re
 ## RL 与偏好对齐
 
 - [x] Reward Model：奖励模型是怎么来的
-- [ ] RLHF 与偏好数据（Preference Pairs）
+- [x] RLHF 与偏好数据（Preference Pairs）
 - [ ] PPO 的直觉理解
 - [ ] DPO：不用 RL 的偏好优化
 - [ ] GRPO 与 DeepSeek-R1
