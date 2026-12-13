@@ -24,7 +24,7 @@ One topic per day, in order. `- [x]` = covered (see `lessons/`). Edit freely: re
 - [x] RLHF 与偏好数据（Preference Pairs）
 - [x] PPO 的直觉理解
 - [x] DPO：不用 RL 的偏好优化
-- [ ] GRPO 与 DeepSeek-R1
+- [x] GRPO 与 DeepSeek-R1
 - [ ] RLVR：可验证奖励
 - [ ] Rubric 打分细则与 LLM-as-a-Judge
 - [ ] Reward Hacking 与过度优化
