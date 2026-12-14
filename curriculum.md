@@ -25,7 +25,7 @@ One topic per day, in order. `- [x]` = covered (see `lessons/`). Edit freely: re
 - [x] PPO 的直觉理解
 - [x] DPO：不用 RL 的偏好优化
 - [x] GRPO 与 DeepSeek-R1
-- [ ] RLVR：可验证奖励
+- [x] RLVR：可验证奖励
 - [ ] Rubric 打分细则与 LLM-as-a-Judge
 - [ ] Reward Hacking 与过度优化
 - [ ] 过程奖励 vs 结果奖励（PRM vs ORM）
