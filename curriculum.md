@@ -28,7 +28,7 @@ One topic per day, in order. `- [x]` = covered (see `lessons/`). Edit freely: re
 - [x] RLVR：可验证奖励
 - [x] Rubric 打分细则与 LLM-as-a-Judge
 - [x] Reward Hacking 与过度优化
-- [ ] 过程奖励 vs 结果奖励（PRM vs ORM）
+- [x] 过程奖励 vs 结果奖励（PRM vs ORM）
 - [ ] 推理模型：Chain-of-Thought 与 Test-time Compute
 
 ## Agent、评测与安全
