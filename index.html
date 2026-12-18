@@ -43,8 +43,13 @@ article th,article td{text-align:left;padding:8px 10px;border-bottom:1px solid v
 article th{color:var(--muted);font-weight:600}
 code{background:var(--code);padding:1px 5px;border-radius:5px;font-size:.92em}
 article ul{padding-left:22px}
-.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;font-size:15px}
-.pager a{display:block;max-width:48%}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.pager a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.pager a:hover{text-decoration:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.pager .dir{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.pager .ttl{display:block;font-size:15px;font-weight:600;line-height:1.45;text-wrap:pretty}
+.pager .next{text-align:right}
+@media (max-width:560px){.pager{grid-template-columns:1fr}.pager .next{text-align:left}.pager span:empty{display:none}}
 .notice{color:var(--muted);padding:40px 0;text-align:center}
 footer{margin-top:56px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
 </style>
@@ -185,8 +190,8 @@ async function lesson({ lessons }, s) {
   const body = (await get('lessons/' + (l.file || s + '.md'))).replace(/^---\n[\s\S]*?\n---\n?/, '');
   app.innerHTML = `<p class="meta"><span class="pill">Day ${l.day}</span>${esc(l.date)}${l.stage ? ' · ' + esc(l.stage) : ''}</p>
     <h1>${esc(l.title)}</h1><article>${md(body)}</article>
-    <nav class="pager"><span>${prev ? `<a href="#/${slug(prev.day)}">← Day ${prev.day} · ${esc(prev.title)}</a>` : ''}</span>
-    <span>${next ? `<a href="#/${slug(next.day)}">Day ${next.day} · ${esc(next.title)} →</a>` : ''}</span></nav>`;
+    <nav class="pager"><span>${prev ? `<a class="prev" href="#/${slug(prev.day)}"><span class="dir">← 上一课 · Day ${prev.day}</span><span class="ttl">${esc(prev.title)}</span></a>` : ''}</span>
+    <span>${next ? `<a class="next" href="#/${slug(next.day)}"><span class="dir">下一课 · Day ${next.day} →</span><span class="ttl">${esc(next.title)}</span></a>` : ''}</span></nav>`;
   document.title = `Day ${l.day} · ${l.title} | LLM Training 每日一课`;
   window.scrollTo(0, 0);
 }
