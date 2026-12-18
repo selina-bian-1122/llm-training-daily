@@ -150,5 +150,13 @@
     "title": "过程奖励 vs 结果奖励（PRM vs ORM）",
     "stage": "RL 与偏好对齐",
     "summary": "结果奖励（ORM）只看最终答案对不对，过程奖励（PRM）给推理的每一步打分；OpenAI 的研究发现逐步打分明显更好，但每步都要人标、成本很高，于是出现了自动生成步骤标签的方法，而 DeepSeek-R1 则因为担心奖励作弊，干脆不用神经奖励模型。"
+  },
+  {
+    "file": "day-020.md",
+    "day": 20,
+    "date": "2026-12-18",
+    "title": "推理模型：Chain-of-Thought 与 Test-time Compute",
+    "stage": "RL 与偏好对齐",
+    "summary": "Chain-of-Thought（思维链）是让模型先写出中间推理步骤再给答案；推理模型（如 OpenAI o1）用 RL 教模型更好地「先想后答」，而且想得越久（test-time compute）效果越好，这让「推理时多花算力」成了和「训练更大的模型」并列的提升路径。"
   }
 ]
