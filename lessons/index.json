@@ -158,5 +158,13 @@
     "title": "推理模型：Chain-of-Thought 与 Test-time Compute",
     "stage": "RL 与偏好对齐",
     "summary": "Chain-of-Thought（思维链）是让模型先写出中间推理步骤再给答案；推理模型（如 OpenAI o1）用 RL 教模型更好地「先想后答」，而且想得越久（test-time compute）效果越好，这让「推理时多花算力」成了和「训练更大的模型」并列的提升路径。"
+  },
+  {
+    "file": "day-021.md",
+    "day": 21,
+    "date": "2026-12-19",
+    "title": "Agent RL 与 RL Environments",
+    "stage": "Agent、评测与安全",
+    "summary": "Agent RL 是让模型在一个可交互的「练习场」（RL environment）里反复动手做多步任务、按结果拿奖励来学习；环境由任务集、让模型能行动的工具框架、打分的验证器和可重置的状态组成，验证器的质量决定了训练效果的上限。"
   }
 ]
