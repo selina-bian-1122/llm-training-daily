@@ -166,5 +166,13 @@
     "title": "Agent RL 与 RL Environments",
     "stage": "Agent、评测与安全",
     "summary": "Agent RL 是让模型在一个可交互的「练习场」（RL environment）里反复动手做多步任务、按结果拿奖励来学习；环境由任务集、让模型能行动的工具框架、打分的验证器和可重置的状态组成，验证器的质量决定了训练效果的上限。"
+  },
+  {
+    "file": "day-022.md",
+    "day": 22,
+    "date": "2026-12-20",
+    "title": "Tool Use / Function Calling 数据",
+    "stage": "Agent、评测与安全",
+    "summary": "Function calling 是让模型按工具说明，输出「调用哪个函数、传什么参数」，由程序真正执行；训练它的数据要能执行和验证，还要专门覆盖「不该调用」「缺参数要追问」「多步多轮」这些难情况，因为模型最常错在这里。"
   }
 ]
