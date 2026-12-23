@@ -37,7 +37,7 @@ One topic per day, in order. `- [x]` = covered (see `lessons/`). Edit freely: re
 - [x] Tool Use / Function Calling 数据
 - [x] Benchmark 与数据污染（Contamination）
 - [x] 过程回溯与消融实验（Ablation Study）
-- [ ] 专家评测、Human Eval 与 Arena
+- [x] 专家评测、Human Eval 与 Arena
 - [ ] 安全对齐：Constitutional AI 与 Red Teaming
 
 ## 多模态、具身与行业
