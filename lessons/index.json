@@ -198,5 +198,13 @@
     "title": "专家评测、Human Eval 与 Arena",
     "stage": "Agent、评测与安全",
     "summary": "自动 benchmark 测不出的能力，要靠人来评：Arena 让大量普通用户对两个模型的回答投票，排出整体偏好；专家评测则请医生、博士等写出连专业人士都难答的题或逐条打分细则，衡量模型在专业领域是否真的可靠。"
+  },
+  {
+    "file": "day-026.md",
+    "day": 26,
+    "date": "2026-12-24",
+    "title": "安全对齐：Constitutional AI 与 Red Teaming",
+    "stage": "Agent、评测与安全",
+    "summary": "安全对齐有两个互补的抓手：Red Teaming 是请人专门「攻击」模型、诱导它说出有害内容，把问题找出来；Constitutional AI 是只给模型一份原则清单，让它自己批评、修改回答，再用 AI 的偏好代替人工标注来训练，减少对大量人工「有害」标签的依赖。"
   }
 ]
