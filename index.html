@@ -194,12 +194,12 @@ function home(d, focus, track = 'llm') {
     const t = l ? `<a class="t" href="#/${slug(l.day)}">${esc(it.title)}</a>` : `<span class="t">${esc(it.title)}</span>`;
     return `<li class="${it.done ? 'done' : 'todo'}"><span class="n">${n}</span>${t}<span class="s">${it.done ? (l ? label(l) : '已学') : ''}</span></li>`;
   }).join('')}</ol></div>`).join('');
-  app.innerHTML = `<aside class="toc"><p class="h">快速跳转</p><a href="#" data-jump="log">学习日志</a><a href="#" data-jump="roadmap">学习路线</a><a href="#" data-jump="agent">在你自己的 Agent 里用</a></aside>${tabs(track)}<h1>${T.title}</h1>
+  app.innerHTML = `<aside class="toc"><p class="h">快速跳转</p><a href="#" data-jump="log">学习日志</a><a href="#" data-jump="roadmap">学习路线</a><a href="#" data-jump="agent">在自己的 Agent 里用</a></aside>${tabs(track)}<h1>${T.title}</h1>
     <p class="lede">${T.lede}</p>
     <div class="progress"><span>${done} / ${total}</span><div class="bar"><span style="width:${total ? Math.round((done / total) * 100) : 0}%"></span></div><span>已完成</span></div>
     <h2 id="log">学习日志</h2>${cards || '<p class="lede">还没有课程，第一课很快就来。</p>'}
     <h2 id="roadmap">学习路线</h2>${roadmap}
-    <h2 id="agent">在你自己的 Agent 里用</h2>
+    <h2 id="agent">在自己的 Agent 里用</h2>
     <div class="card"><p>这个站点由开源 Agent Skill 每天自动更新。把 <code>skills/llm-training-daily</code> 放进 Claude Code 或任何支持 SKILL.md 的 Agent，改写 <code>learner.md</code>（语言、角色、时区），就能得到为你定制的每日一课。Fork 之后部署到 Vercel，就是你自己的学习站。</p>
     <p><a href="${REPO_URL}">GitHub：llm-training-daily →</a></p></div>`;
   document.title = T.title;
