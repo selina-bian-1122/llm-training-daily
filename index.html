@@ -16,7 +16,10 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px}
 header.site{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:28px;font-size:14px}
 header.site .brand{font-weight:700;color:var(--ink)}
-header.site nav a{margin-left:16px;color:var(--muted)}
+header.site nav{display:flex;align-items:center;gap:16px}
+header.site nav a{color:var(--muted)}
+.lang{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 12px;cursor:pointer}
+.lang:hover{border-color:var(--accent);color:var(--accent)}
 h1{font-size:32px;line-height:1.25;margin:0 0 8px;letter-spacing:-.01em}
 h2{font-size:20px;margin:36px 0 12px}
 .lede{color:var(--muted);margin:0 0 24px}
@@ -65,9 +68,9 @@ footer{margin-top:56px;font-size:13px;color:var(--muted);border-top:1px solid va
 </head>
 <body>
 <div class="wrap">
-<header class="site"><a class="brand" href="#/">LLM Training 每日一课</a><nav><a id="gh" href="#">GitHub</a></nav></header>
+<header class="site"><a class="brand" href="#/">LLM Training 每日一课</a><nav><a id="gh" href="#">GitHub</a><button class="lang" id="lang" type="button">EN</button></nav></header>
 <main id="app"><p class="notice">加载中…</p></main>
-<footer>每天一课，由开源 Agent Skill <a class="ghlink" href="#">llm-training-daily</a> 研究、撰写并发布。内容采用 CC BY 4.0，代码采用 MIT。</footer>
+<footer id="foot"></footer>
 </div>
 <script>
 // Content lives in the GitHub repo. Served from a fork's own Vercel/GitHub Pages deploy, the
@@ -76,7 +79,34 @@ const REPO = 'selina-bian-1122/llm-training-daily';
 const RAW = `https://raw.githubusercontent.com/${REPO}/main/`;
 const REPO_URL = `https://github.com/${REPO}`;
 document.getElementById('gh').href = REPO_URL;
-document.querySelectorAll('.ghlink').forEach((a) => (a.href = REPO_URL));
+
+// Language: Chinese is the source; English comes from i18n/en.json (titles, summaries, roadmap)
+// and lessons/en/<file> (bodies). Anything not translated yet falls back to Chinese.
+let lang = localStorage.getItem('lang') === 'en' ? 'en' : 'zh';
+const UI = {
+  zh: { brand: 'LLM Training 每日一课', toggle: 'EN', jump: '快速跳转', log: '学习日志', roadmap: '学习路线', agent: '在自己的 Agent 里用', done: '已完成', learned: '已学', empty: '还没有课程，第一课很快就来。', prev: '上一课', next: '下一课', notFound: '没有找到这一课。', home: '回到首页', loading: '加载中…', error: `内容暂时加载不了，稍后刷新试试。<br>也可以直接在 <a href="${REPO_URL}">GitHub</a> 上看。`, fallback: '',
+    agentText: '这个站点由开源 Agent Skill 每天自动更新。把 <code>skills/llm-training-daily</code> 放进 Claude Code 或任何支持 SKILL.md 的 Agent，改写 <code>learner.md</code>（语言、角色、时区），就能得到为你定制的每日一课。Fork 之后部署到 Vercel，就是你自己的学习站。',
+    foot: `每天一课，由开源 Agent Skill <a href="${REPO_URL}">llm-training-daily</a> 研究、撰写并发布。内容采用 CC BY 4.0，代码采用 MIT。` },
+  en: { brand: 'LLM Training Daily', toggle: '中文', jump: 'Jump to', log: 'Lesson log', roadmap: 'Roadmap', agent: 'Use it in your own agent', done: 'done', learned: 'Done', empty: 'No lessons yet. The first one is coming soon.', prev: 'Previous', next: 'Next', notFound: 'Lesson not found.', home: 'Back to home', loading: 'Loading…', error: `Content can't load right now. Try refreshing in a moment, or read it on <a href="${REPO_URL}">GitHub</a>.`, fallback: 'The English version of this lesson is on its way. Showing the Chinese original for now.',
+    agentText: 'This site is updated every day by an open-source Agent Skill. Put <code>skills/llm-training-daily</code> into Claude Code or any agent that supports SKILL.md, edit <code>learner.md</code> (language, role, time zone), and you get a daily lesson tailored to you. Fork it and deploy to Vercel to get your own learning site.',
+    foot: `One lesson a day, researched, written and published by the open-source Agent Skill <a href="${REPO_URL}">llm-training-daily</a>. Content CC BY 4.0, code MIT.` },
+};
+const u = (k) => UI[lang][k];
+let EN = { stages: {}, topics: {}, summaries: {} };
+const tTitle = (t) => (lang === 'en' && EN.topics[t]) || t;
+const tStage = (t) => (lang === 'en' && EN.stages[t]) || t;
+const tSummary = (l) => (lang === 'en' && EN.summaries[String(l.day)]) || l.summary;
+function chrome() {
+  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+  document.querySelector('.brand').textContent = u('brand');
+  document.getElementById('lang').textContent = u('toggle');
+  document.getElementById('foot').innerHTML = u('foot');
+}
+document.getElementById('lang').addEventListener('click', () => {
+  lang = lang === 'en' ? 'zh' : 'en';
+  localStorage.setItem('lang', lang);
+  route();
+});
 
 const app = document.getElementById('app');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -86,8 +116,12 @@ const slug = (day) => `day-${String(day).padStart(3, '0')}`;
 // belongs to the AI4S tab, everything else to the LLM training tab.
 const isAI = (name) => /^AI4S/i.test(String(name || ''));
 const TRACKS = {
-  llm: { tab: 'LLM Training &amp; Embodied AI', title: 'LLM Training 每日一课', home: '#/', lede: 'One LLM training concept a day: SFT, RL, post-training, agents and embodied AI data. 每天一个知识点，讲清楚、给类比、附来源，并说明它和 AI 数据业务的关系。' },
-  ai4s: { tab: 'AI4S (AI for Science)', title: 'AI4S 每日小知识', home: '#/ai4s', lede: 'One AI for Science concept a day: proteins, drug discovery, clinical and omics data, materials, weather and scientific agents. 20 天 AI4S 系列，每天一个知识点，讲清楚、给类比、附来源，并说明它和 AI 数据业务的关系。' },
+  llm: { tab: 'LLM Training &amp; Embodied AI', home: '#/',
+    zh: { title: 'LLM Training 每日一课', lede: 'One LLM training concept a day: SFT, RL, post-training, agents and embodied AI data. 每天一个知识点，讲清楚、给类比、附来源，并说明它和 AI 数据业务的关系。' },
+    en: { title: 'LLM Training Daily', lede: 'One LLM training concept a day: SFT, RL, post-training, agents and embodied AI data. Each lesson explains one idea clearly, gives an analogy, cites its sources and shows how it connects to the AI data business.' } },
+  ai4s: { tab: 'AI4S (AI for Science)', home: '#/ai4s',
+    zh: { title: 'AI4S 每日小知识', lede: 'One AI for Science concept a day: proteins, drug discovery, clinical and omics data, materials, weather and scientific agents. 20 天 AI4S 系列，每天一个知识点，讲清楚、给类比、附来源，并说明它和 AI 数据业务的关系。' },
+    en: { title: 'AI4S Daily', lede: 'One AI for Science concept a day: proteins, drug discovery, clinical and omics data, materials, weather and scientific agents. A 20-day series: each lesson explains one idea clearly, gives an analogy, cites its sources and shows how it connects to the AI data business.' } },
 };
 const label = (l) => `Day ${l.n}`;
 const tabs = (cur) => `<nav class="tabs">${Object.entries(TRACKS).map(([k, t]) => `<a href="${t.home}" class="${k === cur ? 'on' : ''}">${t.tab}</a>`).join('')}</nav>`;
@@ -168,7 +202,8 @@ function parseCurriculum(text) {
 let data;
 async function load() {
   if (!data) {
-    const [lessons, curriculum] = await Promise.all([get('lessons/index.json', true), get('curriculum.md')]);
+    const [lessons, curriculum, en] = await Promise.all([get('lessons/index.json', true), get('curriculum.md'), get('i18n/en.json', true).catch(() => null)]);
+    if (en) EN = { stages: {}, topics: {}, summaries: {}, ...en };
     const sorted = lessons.sort((a, b) => a.day - b.day);
     const count = { llm: 0, ai4s: 0 };
     for (const l of sorted) { l.track = isAI(l.stage) ? 'ai4s' : 'llm'; l.n = ++count[l.track]; }
@@ -178,29 +213,29 @@ async function load() {
 }
 
 function home(d, focus, track = 'llm') {
-  const T = TRACKS[track];
+  const T = TRACKS[track][lang];
   const lessons = d.lessons.filter((l) => l.track === track);
   const stages = d.stages.filter((s) => (isAI(s.name) ? 'ai4s' : 'llm') === track);
   const total = stages.reduce((n, s) => n + s.items.length, 0);
   const done = stages.reduce((n, s) => n + s.items.filter((i) => i.done).length, 0);
   const byTitle = new Map(lessons.map((l) => [norm(l.title), l]));
   const cards = [...lessons].reverse().map((l, i) => `<div class="card${i === 0 ? ' latest' : ''}">
-    <div class="meta"><span class="pill">${label(l)}</span>${esc(l.date)}${l.stage ? ' · ' + esc(l.stage) : ''}</div>
-    <h3><a href="#/${slug(l.day)}">${esc(l.title)}</a></h3>${l.summary ? `<p>${esc(l.summary)}</p>` : ''}</div>`).join('');
+    <div class="meta"><span class="pill">${label(l)}</span>${esc(l.date)}${l.stage ? ' · ' + esc(tStage(l.stage)) : ''}</div>
+    <h3><a href="#/${slug(l.day)}">${esc(tTitle(l.title))}</a></h3>${tSummary(l) ? `<p>${esc(tSummary(l))}</p>` : ''}</div>`).join('');
   let n = 0;
-  const roadmap = stages.map((s) => `<div class="stage"><h3>${esc(s.name)}</h3><ol>${s.items.map((it) => {
+  const roadmap = stages.map((s) => `<div class="stage"><h3>${esc(tStage(s.name))}</h3><ol>${s.items.map((it) => {
     n += 1;
     const l = byTitle.get(norm(it.title));
-    const t = l ? `<a class="t" href="#/${slug(l.day)}">${esc(it.title)}</a>` : `<span class="t">${esc(it.title)}</span>`;
-    return `<li class="${it.done ? 'done' : 'todo'}"><span class="n">${n}</span>${t}<span class="s">${it.done ? (l ? label(l) : '已学') : ''}</span></li>`;
+    const t = l ? `<a class="t" href="#/${slug(l.day)}">${esc(tTitle(it.title))}</a>` : `<span class="t">${esc(tTitle(it.title))}</span>`;
+    return `<li class="${it.done ? 'done' : 'todo'}"><span class="n">${n}</span>${t}<span class="s">${it.done ? (l ? label(l) : u('learned')) : ''}</span></li>`;
   }).join('')}</ol></div>`).join('');
-  app.innerHTML = `<aside class="toc"><p class="h">快速跳转</p><a href="#" data-jump="log">学习日志</a><a href="#" data-jump="roadmap">学习路线</a><a href="#" data-jump="agent">在自己的 Agent 里用</a></aside>${tabs(track)}<h1>${T.title}</h1>
+  app.innerHTML = `<aside class="toc"><p class="h">${u('jump')}</p><a href="#" data-jump="log">${u('log')}</a><a href="#" data-jump="roadmap">${u('roadmap')}</a><a href="#" data-jump="agent">${u('agent')}</a></aside>${tabs(track)}<h1>${T.title}</h1>
     <p class="lede">${T.lede}</p>
-    <div class="progress"><span>${done} / ${total}</span><div class="bar"><span style="width:${total ? Math.round((done / total) * 100) : 0}%"></span></div><span>已完成</span></div>
-    <h2 id="log">学习日志</h2>${cards || '<p class="lede">还没有课程，第一课很快就来。</p>'}
-    <h2 id="roadmap">学习路线</h2>${roadmap}
-    <h2 id="agent">在自己的 Agent 里用</h2>
-    <div class="card"><p>这个站点由开源 Agent Skill 每天自动更新。把 <code>skills/llm-training-daily</code> 放进 Claude Code 或任何支持 SKILL.md 的 Agent，改写 <code>learner.md</code>（语言、角色、时区），就能得到为你定制的每日一课。Fork 之后部署到 Vercel，就是你自己的学习站。</p>
+    <div class="progress"><span>${done} / ${total}</span><div class="bar"><span style="width:${total ? Math.round((done / total) * 100) : 0}%"></span></div><span>${u('done')}</span></div>
+    <h2 id="log">${u('log')}</h2>${cards || `<p class="lede">${u('empty')}</p>`}
+    <h2 id="roadmap">${u('roadmap')}</h2>${roadmap}
+    <h2 id="agent">${u('agent')}</h2>
+    <div class="card"><p>${u('agentText')}</p>
     <p><a href="${REPO_URL}">GitHub：llm-training-daily →</a></p></div>`;
   document.title = T.title;
   if (focus) document.getElementById(focus)?.scrollIntoView();
@@ -209,28 +244,33 @@ function home(d, focus, track = 'llm') {
 
 async function lesson(d, s) {
   const found = d.lessons.find((l) => slug(l.day) === s);
-  if (!found) { app.innerHTML = '<p class="notice">没有找到这一课。<a href="#/">回到首页</a></p>'; return; }
+  if (!found) { app.innerHTML = `<p class="notice">${u('notFound')} <a href="#/">${u('home')}</a></p>`; return; }
   const lessons = d.lessons.filter((l) => l.track === found.track);
   const i = lessons.indexOf(found);
-  const l = lessons[i], prev = lessons[i - 1], next = lessons[i + 1], T = TRACKS[l.track];
-  const body = (await get('lessons/' + (l.file || s + '.md'))).replace(/^---\n[\s\S]*?\n---\n?/, '');
-  app.innerHTML = `${tabs(l.track)}<p class="meta"><span class="pill">${label(l)}</span>${esc(l.date)}${l.stage ? ' · ' + esc(l.stage) : ''}</p>
-    <h1>${esc(l.title)}</h1><article>${md(body)}</article>
-    <nav class="pager"><span>${prev ? `<a class="prev" href="#/${slug(prev.day)}"><span class="dir">← 上一课 · ${label(prev)}</span><span class="ttl">${esc(prev.title)}</span></a>` : ''}</span>
-    <span>${next ? `<a class="next" href="#/${slug(next.day)}"><span class="dir">下一课 · ${label(next)} →</span><span class="ttl">${esc(next.title)}</span></a>` : ''}</span></nav>`;
-  document.title = `${label(l)} · ${l.title} | ${T.title}`;
+  const l = lessons[i], prev = lessons[i - 1], next = lessons[i + 1], T = TRACKS[l.track][lang];
+  const file = l.file || s + '.md';
+  let raw = null, note = '';
+  if (lang === 'en') raw = await get('lessons/en/' + file).catch(() => null);
+  if (raw === null) { raw = await get('lessons/' + file); if (lang === 'en') note = `<p class="notice" style="padding:0 0 16px;text-align:left">${u('fallback')}</p>`; }
+  const body = raw.replace(/^---\n[\s\S]*?\n---\n?/, '');
+  app.innerHTML = `${tabs(l.track)}<p class="meta"><span class="pill">${label(l)}</span>${esc(l.date)}${l.stage ? ' · ' + esc(tStage(l.stage)) : ''}</p>
+    <h1>${esc(tTitle(l.title))}</h1>${note}<article>${md(body)}</article>
+    <nav class="pager"><span>${prev ? `<a class="prev" href="#/${slug(prev.day)}"><span class="dir">← ${u('prev')} · ${label(prev)}</span><span class="ttl">${esc(tTitle(prev.title))}</span></a>` : ''}</span>
+    <span>${next ? `<a class="next" href="#/${slug(next.day)}"><span class="dir">${u('next')} · ${label(next)} →</span><span class="ttl">${esc(tTitle(next.title))}</span></a>` : ''}</span></nav>`;
+  document.title = `${label(l)} · ${tTitle(l.title)} | ${T.title}`;
   window.scrollTo(0, 0);
 }
 
 async function route() {
   const r = location.hash.replace(/^#\/?/, '');
+  chrome();
   try {
     const d = await load();
     if (/^day-\d+$/.test(r)) await lesson(d, r);
     else if (/^ai4s/.test(r)) home(d, r === 'ai4s/roadmap' ? 'roadmap' : null, 'ai4s');
     else home(d, r === 'roadmap' ? 'roadmap' : null);
   } catch (e) {
-    app.innerHTML = `<p class="notice">内容暂时加载不了，稍后刷新试试。<br>也可以直接在 <a href="${REPO_URL}">GitHub</a> 上看。</p>`;
+    app.innerHTML = `<p class="notice">${u('error')}</p>`;
   }
 }
 // Quick-jump links scroll within the page without touching the #/ route.
