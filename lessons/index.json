@@ -238,5 +238,13 @@
     "title": "Sim-to-Real 与仿真数据",
     "stage": "多模态、具身与行业",
     "summary": "Sim-to-Real 是先在仿真器里训练机器人，再把模型直接用到真实世界；仿真和现实之间的差距叫 reality gap，最常用的办法是域随机化（domain randomization）：把仿真里的纹理、外观等条件随机打乱，变化足够多时，真实世界在模型眼里就只是又一种变化。"
+  },
+  {
+    "file": "day-031.md",
+    "day": 31,
+    "date": "2026-12-28",
+    "title": "AI for Science 全景：从 AlphaFold 到 AI 科学家",
+    "stage": "AI4S 全景与科学数据",
+    "summary": "AI for Science（AI4S）是用 AI 帮科学家做研究：提出假设、设计实验、收集和解读大规模数据。最出名的例子是预测蛋白质结构的 AlphaFold2，它让开发者拿到了 2024 年诺贝尔化学奖；更前沿的方向是让 AI 自己跑完整个研究流程的「AI 科学家」。"
   }
 ]

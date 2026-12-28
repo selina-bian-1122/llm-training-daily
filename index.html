@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LLM Training 每日一课</title>
+<title>LLM Training 每日一课 · AI4S 每日小知识</title>
 <meta name="description" content="One LLM training concept a day: SFT, RL, post-training, agents and embodied AI data.">
 <meta property="og:title" content="LLM Training 每日一课">
 <meta property="og:description" content="One LLM training concept a day: SFT, RL, post-training, agents and embodied AI data.">
@@ -50,6 +50,10 @@ article ul{padding-left:22px}
 .pager .ttl{display:block;font-size:15px;font-weight:600;line-height:1.45;text-wrap:pretty}
 .pager .next{text-align:right}
 @media (max-width:560px){.pager{grid-template-columns:1fr}.pager .next{text-align:left}.pager span:empty{display:none}}
+.tabs{display:flex;gap:8px;margin:0 0 28px;border-bottom:1px solid var(--line)}
+.tabs a{padding:8px 14px;margin-bottom:-1px;border-bottom:2px solid transparent;color:var(--muted);font-weight:600;font-size:15px}
+.tabs a:hover{text-decoration:none;color:var(--ink)}
+.tabs a.on{color:var(--accent);border-bottom-color:var(--accent)}
 .notice{color:var(--muted);padding:40px 0;text-align:center}
 footer{margin-top:56px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
 </style>
@@ -73,6 +77,15 @@ const app = document.getElementById('app');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const norm = (s) => String(s).replace(/\s+/g, '').toLowerCase();
 const slug = (day) => `day-${String(day).padStart(3, '0')}`;
+// Two series share one lesson folder: a lesson or curriculum stage whose name starts with "AI4S"
+// belongs to the AI4S tab, everything else to the LLM training tab.
+const isAI = (name) => /^AI4S/i.test(String(name || ''));
+const TRACKS = {
+  llm: { tab: 'LLM 训练', title: 'LLM Training 每日一课', home: '#/', lede: 'One LLM training concept a day: SFT, RL, post-training, agents and embodied AI data. 每天一个知识点，讲清楚、给类比、附来源，并说明它和 AI 数据业务的关系。' },
+  ai4s: { tab: 'AI4S 小知识', title: 'AI4S 每日小知识', home: '#/ai4s', lede: 'One AI for Science concept a day: proteins, drug discovery, clinical and omics data, materials, weather and scientific agents. 20 天 AI4S 系列，每天一个知识点，讲清楚、给类比、附来源，并说明它和 AI 数据业务的关系。' },
+};
+const label = (l) => (l.track === 'ai4s' ? `AI4S Day ${l.n}` : `Day ${l.n}`);
+const tabs = (cur) => `<nav class="tabs">${Object.entries(TRACKS).map(([k, t]) => `<a href="${t.home}" class="${k === cur ? 'on' : ''}">${t.tab}</a>`).join('')}</nav>`;
 // Small markdown renderer for the lesson format: headings, paragraphs, lists, quotes, tables,
 // bold/italic/code/links. Text is escaped first, so lesson files cannot inject HTML.
 function inline(s) {
@@ -151,48 +164,56 @@ let data;
 async function load() {
   if (!data) {
     const [lessons, curriculum] = await Promise.all([get('lessons/index.json', true), get('curriculum.md')]);
-    data = { lessons: lessons.sort((a, b) => a.day - b.day), stages: parseCurriculum(curriculum) };
+    const sorted = lessons.sort((a, b) => a.day - b.day);
+    const count = { llm: 0, ai4s: 0 };
+    for (const l of sorted) { l.track = isAI(l.stage) ? 'ai4s' : 'llm'; l.n = ++count[l.track]; }
+    data = { lessons: sorted, stages: parseCurriculum(curriculum) };
   }
   return data;
 }
 
-function home({ lessons, stages }, focus) {
+function home(d, focus, track = 'llm') {
+  const T = TRACKS[track];
+  const lessons = d.lessons.filter((l) => l.track === track);
+  const stages = d.stages.filter((s) => (isAI(s.name) ? 'ai4s' : 'llm') === track);
   const total = stages.reduce((n, s) => n + s.items.length, 0);
   const done = stages.reduce((n, s) => n + s.items.filter((i) => i.done).length, 0);
   const byTitle = new Map(lessons.map((l) => [norm(l.title), l]));
   const cards = [...lessons].reverse().map((l, i) => `<div class="card${i === 0 ? ' latest' : ''}">
-    <div class="meta"><span class="pill">Day ${l.day}</span>${esc(l.date)}${l.stage ? ' · ' + esc(l.stage) : ''}</div>
+    <div class="meta"><span class="pill">${label(l)}</span>${esc(l.date)}${l.stage ? ' · ' + esc(l.stage) : ''}</div>
     <h3><a href="#/${slug(l.day)}">${esc(l.title)}</a></h3>${l.summary ? `<p>${esc(l.summary)}</p>` : ''}</div>`).join('');
   let n = 0;
   const roadmap = stages.map((s) => `<div class="stage"><h3>${esc(s.name)}</h3><ol>${s.items.map((it) => {
     n += 1;
     const l = byTitle.get(norm(it.title));
     const t = l ? `<a class="t" href="#/${slug(l.day)}">${esc(it.title)}</a>` : `<span class="t">${esc(it.title)}</span>`;
-    return `<li class="${it.done ? 'done' : 'todo'}"><span class="n">${n}</span>${t}<span class="s">${it.done ? (l ? 'Day ' + l.day : '已学') : ''}</span></li>`;
+    return `<li class="${it.done ? 'done' : 'todo'}"><span class="n">${n}</span>${t}<span class="s">${it.done ? (l ? label(l) : '已学') : ''}</span></li>`;
   }).join('')}</ol></div>`).join('');
-  app.innerHTML = `<h1>LLM Training 每日一课</h1>
-    <p class="lede">One LLM training concept a day: SFT, RL, post-training, agents and embodied AI data. 每天一个知识点，讲清楚、给类比、附来源，并说明它和 AI 数据业务的关系。</p>
+  app.innerHTML = `${tabs(track)}<h1>${T.title}</h1>
+    <p class="lede">${T.lede}</p>
     <div class="progress"><span>${done} / ${total}</span><div class="bar"><span style="width:${total ? Math.round((done / total) * 100) : 0}%"></span></div><span>已完成</span></div>
-    <h2 id="log">学习日志</h2>${cards || '<p class="lede">还没有课程。</p>'}
+    <h2 id="log">学习日志</h2>${cards || '<p class="lede">还没有课程，第一课很快就来。</p>'}
     <h2 id="roadmap">学习路线</h2>${roadmap}
     <h2>在你自己的 Agent 里用</h2>
     <div class="card"><p>这个站点由开源 Agent Skill 每天自动更新。把 <code>skills/llm-training-daily</code> 放进 Claude Code 或任何支持 SKILL.md 的 Agent，改写 <code>learner.md</code>（语言、角色、时区），就能得到为你定制的每日一课。Fork 之后部署到 Vercel，就是你自己的学习站。</p>
     <p><a href="${REPO_URL}">GitHub：llm-training-daily →</a></p></div>`;
-  document.title = 'LLM Training 每日一课';
+  document.title = T.title;
   if (focus) document.getElementById(focus)?.scrollIntoView();
   else window.scrollTo(0, 0);
 }
 
-async function lesson({ lessons }, s) {
-  const i = lessons.findIndex((l) => slug(l.day) === s);
-  if (i < 0) { app.innerHTML = '<p class="notice">没有找到这一课。<a href="#/">回到首页</a></p>'; return; }
-  const l = lessons[i], prev = lessons[i - 1], next = lessons[i + 1];
+async function lesson(d, s) {
+  const found = d.lessons.find((l) => slug(l.day) === s);
+  if (!found) { app.innerHTML = '<p class="notice">没有找到这一课。<a href="#/">回到首页</a></p>'; return; }
+  const lessons = d.lessons.filter((l) => l.track === found.track);
+  const i = lessons.indexOf(found);
+  const l = lessons[i], prev = lessons[i - 1], next = lessons[i + 1], T = TRACKS[l.track];
   const body = (await get('lessons/' + (l.file || s + '.md'))).replace(/^---\n[\s\S]*?\n---\n?/, '');
-  app.innerHTML = `<p class="meta"><span class="pill">Day ${l.day}</span>${esc(l.date)}${l.stage ? ' · ' + esc(l.stage) : ''}</p>
+  app.innerHTML = `${tabs(l.track)}<p class="meta"><span class="pill">${label(l)}</span>${esc(l.date)}${l.stage ? ' · ' + esc(l.stage) : ''}</p>
     <h1>${esc(l.title)}</h1><article>${md(body)}</article>
-    <nav class="pager"><span>${prev ? `<a class="prev" href="#/${slug(prev.day)}"><span class="dir">← 上一课 · Day ${prev.day}</span><span class="ttl">${esc(prev.title)}</span></a>` : ''}</span>
-    <span>${next ? `<a class="next" href="#/${slug(next.day)}"><span class="dir">下一课 · Day ${next.day} →</span><span class="ttl">${esc(next.title)}</span></a>` : ''}</span></nav>`;
-  document.title = `Day ${l.day} · ${l.title} | LLM Training 每日一课`;
+    <nav class="pager"><span>${prev ? `<a class="prev" href="#/${slug(prev.day)}"><span class="dir">← 上一课 · ${label(prev)}</span><span class="ttl">${esc(prev.title)}</span></a>` : ''}</span>
+    <span>${next ? `<a class="next" href="#/${slug(next.day)}"><span class="dir">下一课 · ${label(next)} →</span><span class="ttl">${esc(next.title)}</span></a>` : ''}</span></nav>`;
+  document.title = `${label(l)} · ${l.title} | ${T.title}`;
   window.scrollTo(0, 0);
 }
 
@@ -201,6 +222,7 @@ async function route() {
   try {
     const d = await load();
     if (/^day-\d+$/.test(r)) await lesson(d, r);
+    else if (/^ai4s/.test(r)) home(d, r === 'ai4s/roadmap' ? 'roadmap' : null, 'ai4s');
     else home(d, r === 'roadmap' ? 'roadmap' : null);
   } catch (e) {
     app.innerHTML = `<p class="notice">内容暂时加载不了，稍后刷新试试。<br>也可以直接在 <a href="${REPO_URL}">GitHub</a> 上看。</p>`;
