@@ -81,8 +81,8 @@ const slug = (day) => `day-${String(day).padStart(3, '0')}`;
 // belongs to the AI4S tab, everything else to the LLM training tab.
 const isAI = (name) => /^AI4S/i.test(String(name || ''));
 const TRACKS = {
-  llm: { tab: 'LLM 训练', title: 'LLM Training 每日一课', home: '#/', lede: 'One LLM training concept a day: SFT, RL, post-training, agents and embodied AI data. 每天一个知识点，讲清楚、给类比、附来源，并说明它和 AI 数据业务的关系。' },
-  ai4s: { tab: 'AI4S 小知识', title: 'AI4S 每日小知识', home: '#/ai4s', lede: 'One AI for Science concept a day: proteins, drug discovery, clinical and omics data, materials, weather and scientific agents. 20 天 AI4S 系列，每天一个知识点，讲清楚、给类比、附来源，并说明它和 AI 数据业务的关系。' },
+  llm: { tab: 'LLM Training &amp; Embodied AI', title: 'LLM Training 每日一课', home: '#/', lede: 'One LLM training concept a day: SFT, RL, post-training, agents and embodied AI data. 每天一个知识点，讲清楚、给类比、附来源，并说明它和 AI 数据业务的关系。' },
+  ai4s: { tab: 'AI4S (AI for Science)', title: 'AI4S 每日小知识', home: '#/ai4s', lede: 'One AI for Science concept a day: proteins, drug discovery, clinical and omics data, materials, weather and scientific agents. 20 天 AI4S 系列，每天一个知识点，讲清楚、给类比、附来源，并说明它和 AI 数据业务的关系。' },
 };
 const label = (l) => (l.track === 'ai4s' ? `AI4S Day ${l.n}` : `Day ${l.n}`);
 const tabs = (cur) => `<nav class="tabs">${Object.entries(TRACKS).map(([k, t]) => `<a href="${t.home}" class="${k === cur ? 'on' : ''}">${t.tab}</a>`).join('')}</nav>`;
