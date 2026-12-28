@@ -230,5 +230,13 @@
     "title": "模仿学习：Teleops 与 Behavior Cloning",
     "stage": "多模态、具身与行业",
     "summary": "模仿学习是让机器人照着人的示范学动作：人通过遥操作（teleoperation）亲手操控机器人完成任务，系统把每一刻的画面和关节动作都记下来，再用监督学习训练策略去复现，这就是行为克隆（behavior cloning）；示范的质量和数量，直接决定机器人学得好不好。"
+  },
+  {
+    "file": "day-030.md",
+    "day": 30,
+    "date": "2026-12-28",
+    "title": "Sim-to-Real 与仿真数据",
+    "stage": "多模态、具身与行业",
+    "summary": "Sim-to-Real 是先在仿真器里训练机器人，再把模型直接用到真实世界；仿真和现实之间的差距叫 reality gap，最常用的办法是域随机化（domain randomization）：把仿真里的纹理、外观等条件随机打乱，变化足够多时，真实世界在模型眼里就只是又一种变化。"
   }
 ]

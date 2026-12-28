@@ -45,4 +45,4 @@ One topic per day, in order. `- [x]` = covered (see `lessons/`). Edit freely: re
 - [x] 多模态模型（VLM）的训练数据
 - [x] 具身智能：VLA 模型
 - [x] 模仿学习：Teleops 与 Behavior Cloning
-- [ ] Sim-to-Real 与仿真数据
+- [x] Sim-to-Real 与仿真数据
