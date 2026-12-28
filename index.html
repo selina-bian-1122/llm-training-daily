@@ -54,6 +54,11 @@ article ul{padding-left:22px}
 .tabs a{padding:8px 14px;margin-bottom:-1px;border-bottom:2px solid transparent;color:var(--muted);font-weight:600;font-size:15px}
 .tabs a:hover{text-decoration:none;color:var(--ink)}
 .tabs a.on{color:var(--accent);border-bottom-color:var(--accent)}
+.toc{display:none}
+@media (min-width:1120px){.toc{display:block;position:fixed;top:150px;left:calc(50% - 380px - 190px);width:160px;font-size:14px}
+.toc .h{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px}
+.toc a{display:block;padding:6px 0 6px 12px;border-left:2px solid var(--line);color:var(--muted);line-height:1.45}
+.toc a:hover{text-decoration:none;color:var(--ink);border-left-color:var(--accent)}}
 .notice{color:var(--muted);padding:40px 0;text-align:center}
 footer{margin-top:56px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
 </style>
@@ -84,7 +89,7 @@ const TRACKS = {
   llm: { tab: 'LLM Training &amp; Embodied AI', title: 'LLM Training 每日一课', home: '#/', lede: 'One LLM training concept a day: SFT, RL, post-training, agents and embodied AI data. 每天一个知识点，讲清楚、给类比、附来源，并说明它和 AI 数据业务的关系。' },
   ai4s: { tab: 'AI4S (AI for Science)', title: 'AI4S 每日小知识', home: '#/ai4s', lede: 'One AI for Science concept a day: proteins, drug discovery, clinical and omics data, materials, weather and scientific agents. 20 天 AI4S 系列，每天一个知识点，讲清楚、给类比、附来源，并说明它和 AI 数据业务的关系。' },
 };
-const label = (l) => (l.track === 'ai4s' ? `AI4S Day ${l.n}` : `Day ${l.n}`);
+const label = (l) => `Day ${l.n}`;
 const tabs = (cur) => `<nav class="tabs">${Object.entries(TRACKS).map(([k, t]) => `<a href="${t.home}" class="${k === cur ? 'on' : ''}">${t.tab}</a>`).join('')}</nav>`;
 // Small markdown renderer for the lesson format: headings, paragraphs, lists, quotes, tables,
 // bold/italic/code/links. Text is escaped first, so lesson files cannot inject HTML.
@@ -189,12 +194,12 @@ function home(d, focus, track = 'llm') {
     const t = l ? `<a class="t" href="#/${slug(l.day)}">${esc(it.title)}</a>` : `<span class="t">${esc(it.title)}</span>`;
     return `<li class="${it.done ? 'done' : 'todo'}"><span class="n">${n}</span>${t}<span class="s">${it.done ? (l ? label(l) : '已学') : ''}</span></li>`;
   }).join('')}</ol></div>`).join('');
-  app.innerHTML = `${tabs(track)}<h1>${T.title}</h1>
+  app.innerHTML = `<aside class="toc"><p class="h">快速跳转</p><a href="#" data-jump="log">学习日志</a><a href="#" data-jump="roadmap">学习路线</a><a href="#" data-jump="agent">在你自己的 Agent 里用</a></aside>${tabs(track)}<h1>${T.title}</h1>
     <p class="lede">${T.lede}</p>
     <div class="progress"><span>${done} / ${total}</span><div class="bar"><span style="width:${total ? Math.round((done / total) * 100) : 0}%"></span></div><span>已完成</span></div>
     <h2 id="log">学习日志</h2>${cards || '<p class="lede">还没有课程，第一课很快就来。</p>'}
     <h2 id="roadmap">学习路线</h2>${roadmap}
-    <h2>在你自己的 Agent 里用</h2>
+    <h2 id="agent">在你自己的 Agent 里用</h2>
     <div class="card"><p>这个站点由开源 Agent Skill 每天自动更新。把 <code>skills/llm-training-daily</code> 放进 Claude Code 或任何支持 SKILL.md 的 Agent，改写 <code>learner.md</code>（语言、角色、时区），就能得到为你定制的每日一课。Fork 之后部署到 Vercel，就是你自己的学习站。</p>
     <p><a href="${REPO_URL}">GitHub：llm-training-daily →</a></p></div>`;
   document.title = T.title;
@@ -228,6 +233,13 @@ async function route() {
     app.innerHTML = `<p class="notice">内容暂时加载不了，稍后刷新试试。<br>也可以直接在 <a href="${REPO_URL}">GitHub</a> 上看。</p>`;
   }
 }
+// Quick-jump links scroll within the page without touching the #/ route.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-jump]');
+  if (!a) return;
+  e.preventDefault();
+  document.getElementById(a.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 addEventListener('hashchange', route);
 route();
 </script>
