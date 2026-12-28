@@ -46,3 +46,35 @@ One topic per day, in order. `- [x]` = covered (see `lessons/`). Edit freely: re
 - [x] 具身智能：VLA 模型
 - [x] 模仿学习：Teleops 与 Behavior Cloning
 - [x] Sim-to-Real 与仿真数据
+
+## AI4S 全景与科学数据
+
+- [ ] AI for Science 全景：从 AlphaFold 到 AI 科学家
+- [ ] 科学数据的特点：稀缺、昂贵、噪声与实验成本
+- [ ] 科学基础模型（Scientific Foundation Models）与领域预训练
+
+## AI4S：生物与药物
+
+- [ ] 蛋白质结构预测：AlphaFold 与 PDB 数据
+- [ ] 蛋白质语言模型（ESM）与序列数据
+- [ ] 蛋白质设计与生成模型（RFdiffusion）
+- [ ] AI 药物发现流程：靶点 → 苗头化合物 → 先导化合物
+- [ ] 分子表示：SMILES、分子图与性质预测
+- [ ] 结合亲和力（Binding Affinity）与分子对接（Docking）
+- [ ] ADMET 预测与药物数据集
+- [ ] 单细胞与组学数据（Single-cell / Omics）
+- [ ] 临床数据：EHR、真实世界数据与去标识化
+- [ ] 医学多模态：病理、影像与报告
+
+## AI4S：化学、材料与地球科学
+
+- [ ] 材料发现：GNoME 与晶体结构数据
+- [ ] 机器学习力场与 DFT 计算数据
+- [ ] AI 天气预报：GraphCast 与 ERA5 再分析数据
+
+## AI4S：科学推理、Agent 与数据合规
+
+- [ ] 科学推理评测：GPQA 与 Humanity's Last Exam
+- [ ] 科学 RL 环境与可验证奖励
+- [ ] AI 科学家与自动化实验室（Self-driving Labs）
+- [ ] 科学数据的授权、合规与数据许可（Data Licensing）
