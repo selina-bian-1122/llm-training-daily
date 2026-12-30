@@ -51,7 +51,7 @@ One topic per day, in order. `- [x]` = covered (see `lessons/`). Edit freely: re
 
 - [x] AI for Science 全景：从 AlphaFold 到 AI 科学家
 - [x] 科学数据的特点：稀缺、昂贵、噪声与实验成本
-- [ ] 科学基础模型（Scientific Foundation Models）与领域预训练
+- [x] 科学基础模型（Scientific Foundation Models）与领域预训练
 
 ## AI4S：生物与药物
 
