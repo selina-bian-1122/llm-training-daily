@@ -56,7 +56,7 @@ One topic per day, in order. `- [x]` = covered (see `lessons/`). Edit freely: re
 ## AI4S：生物与药物
 
 - [x] 蛋白质结构预测：AlphaFold 与 PDB 数据
-- [ ] 蛋白质语言模型（ESM）与序列数据
+- [x] 蛋白质语言模型（ESM）与序列数据
 - [ ] 蛋白质设计与生成模型（RFdiffusion）
 - [ ] AI 药物发现流程：靶点 → 苗头化合物 → 先导化合物
 - [ ] 分子表示：SMILES、分子图与性质预测
